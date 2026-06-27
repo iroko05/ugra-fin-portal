@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"pages\\\\index.tsx -> ../components/MapChart\":{\"id\":\"pages\\\\index.tsx -> ../components/MapChart\",\"files\":[\"static/chunks/src_components_MapChart_tsx.js\"]}}"
