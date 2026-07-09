@@ -19,7 +19,7 @@ const $api = axios.create({
 // Автоматически добавляем токен из localStorage в каждый запрос
 $api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
-    const token = localStorage.getItem('ugra_fin_token');
+const token = localStorage.getItem('token');
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }

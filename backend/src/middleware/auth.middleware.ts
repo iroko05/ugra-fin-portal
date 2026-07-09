@@ -22,7 +22,7 @@ export const verifyToken = (req: AuthRequest, res: Response, next: NextFunction)
     res.status(401).json({ message: 'Доступ запрещен. Токен отсутствует.' });
     return;
   }
-
+  
   try {
     const decoded = jwt.verify(token, JWT_SECRET) as any;
     req.user = decoded;

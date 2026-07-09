@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Простой паттерн из точек для фона */
+.bg-dots {
+  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  background-size: 20px 20px;
+}
