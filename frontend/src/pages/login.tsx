@@ -48,7 +48,10 @@ export default function LoginForm() {
       // Сохраняем токен
       localStorage.setItem('token', result.token);
       
-      // Переход в Dashboard (после успешного входа)
+      // СОХРАНЯЕМ ОБЪЕКТ ПОЛЬЗОВАТЕЛЯ (здесь хранится роль для макета)
+      localStorage.setItem('user', JSON.stringify(result.user));
+      
+      // Перенаправляем на дашборд
       router.push('/dashboard');
       
     } catch (err: any) {
@@ -60,7 +63,7 @@ export default function LoginForm() {
 
   return (
     <div style={styles.card}>
-      <h2 style={styles.title}>Вход в панель администратора</h2>
+      <h2 style={styles.title}>Вход в систему</h2>
       <p style={styles.subtitle}>РЦФГ ХМАО-Югры</p>
 
       <form onSubmit={handleSubmit(onSubmit)} style={styles.form}>

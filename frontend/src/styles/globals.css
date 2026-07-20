@@ -1,7 +1,26 @@
+/* src/styles/globals.css */
+
 @import "tailwindcss";
 
-/* Простой паттерн из точек для фона */
+/* Фоновый паттерн из точек */
 .bg-dots {
   background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
   background-size: 20px 20px;
+}
+
+/* Стили для тултипа карты */
+.district-tooltip {
+  background: white !important;
+  border: 1px solid #ddd !important;
+  border-radius: 8px !important;
+  padding: 5px 10px !important;
+  font-weight: bold !important;
+  font-size: 14px !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15) !important;
+  color: #333 !important;
+}
+
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+  display: none !important;
 }

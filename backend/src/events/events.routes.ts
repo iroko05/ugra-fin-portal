@@ -1,16 +1,54 @@
 import { Router } from 'express';
-// Оставляем только один импорт всех функций из контроллера
-import { getEvents, createEvent, updateEvent, uploadEventPhoto, deleteEvent } from './events.controller';
-import { verifyToken, checkRole } from '../middleware/auth.middleware';
+import { Role } from '@prisma/client';
+import { 
+  getEvents, 
+  getEventById, 
+  createEvent, 
+  updateEvent, 
+  uploadEventPhoto, 
+  deleteEvent 
+} from './events.controller';
+import { verifyToken, checkRole, checkMunicipalityAccess } from '../middleware/auth.middleware';
 import { upload } from '../config/multer';
 
 const router = Router();
 
+// Получение списка всех мероприятий (доступно всем)
 router.get('/', getEvents);
-router.post('/', verifyToken, checkRole(['admin', 'moderator']), createEvent);
-router.put('/:id', verifyToken, checkRole(['admin', 'moderator']), updateEvent);
-// Теперь deleteEvent определен и будет корректно работать
-router.delete('/:id', verifyToken, checkRole(['admin']), deleteEvent);
-router.post('/:id/photos', verifyToken, checkRole(['admin', 'moderator']), upload.single('photo'), uploadEventPhoto);
+
+// Получение конкретного мероприятия по ID (доступно всем)
+router.get('/:id', getEventById);
+
+// Создание мероприятия (проверяем роль + доступ к муниципалитету)
+router.post('/', 
+  verifyToken, 
+  checkRole([Role.ADMIN, Role.MODERATOR]), 
+  checkMunicipalityAccess, 
+  createEvent
+);
+
+// Изменение мероприятия (проверяем роль + доступ к муниципалитету)
+router.put('/:id', 
+  verifyToken, 
+  checkRole([Role.ADMIN, Role.MODERATOR]), 
+  checkMunicipalityAccess, 
+  updateEvent
+);
+
+// Удаление мероприятия (только админ)
+router.delete('/:id', 
+  verifyToken, 
+  checkRole([Role.ADMIN]), 
+  deleteEvent
+);
+
+// Загрузка фото для мероприятия (проверяем роль + доступ к муниципалитету)
+router.post('/:id/photos', 
+  verifyToken, 
+  checkRole([Role.ADMIN, Role.MODERATOR]), 
+  checkMunicipalityAccess, 
+  upload.single('photo'), 
+  uploadEventPhoto
+);
 
 export default router;

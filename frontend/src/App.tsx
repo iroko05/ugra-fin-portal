@@ -9,7 +9,6 @@ function App() {
       <MainLayout>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          {/* Здесь позже добавим профиль, административную панель и др. */}
         </Routes>
       </MainLayout>
     </Router>
